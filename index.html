@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4"><title>Rolebook — Personal job search workspace</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#dashboard"><span class="brand-mark">r.</span><span>rolebook<small>YOUR CAREER, IN VIEW</small></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-link active" data-page="dashboard"><span>⌂</span>Overview</button>
+      <button class="nav-link" data-page="applications"><span>▤</span>Applications <b id="nav-count">0</b></button>
+      <button class="nav-link" data-page="resumes"><span>▧</span>CV library</button>
+      <button class="nav-link" data-page="match"><span>◎</span>Match analysis</button>
+      <button class="nav-link" data-page="skills"><span>⌘</span>Skills guide</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="privacy-card"><span class="privacy-dot"></span><div><strong>Your private workspace</strong><p>Your data stays in this browser.</p></div></div><button id="theme-btn" class="theme-btn">◐ <span>Switch appearance</span></button><div class="profile"><div class="avatar">Y</div><div><strong>Your workspace</strong><small>Personal plan</small></div><button class="icon-btn" aria-label="Workspace settings" id="settings-btn">•••</button></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="mobile-menu" id="menu-btn" aria-label="Open menu">☰</button><div class="crumb">Workspace <span>/</span> <strong id="crumb-title">Overview</strong></div><div class="top-actions"><span class="today" id="today"></span><button class="btn btn-primary btn-small" id="add-job-top">＋ Add application</button></div></header>
+    <section class="page active" id="page-dashboard">
+      <div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span>YOUR JOB SEARCH, ORGANIZED</div><h1>A clearer view of <em>what's next.</em></h1><p class="subtitle">A little structure goes a long way. Keep your search moving, one thoughtful step at a time.</p></div><button class="btn btn-primary" id="add-job-main">＋ Add an application</button></div>
+      <div class="stats-grid" id="stats"></div>
+      <div class="dashboard-grid"><section class="panel pipeline-panel"><div class="panel-head"><div><div class="eyebrow small-eyebrow">THE BIG PICTURE</div><h2>Your pipeline</h2></div><button class="text-button" data-go="applications">View all →</button></div><div id="pipeline"></div></section>
+      <section class="panel attention-panel"><div class="panel-head"><div><div class="eyebrow small-eyebrow">KEEP THE MOMENTUM</div><h2>Coming up</h2></div><span class="round-icon">↗</span></div><div id="upcoming"></div></section>
+      <section class="panel recent-panel"><div class="panel-head"><div><div class="eyebrow small-eyebrow">RECENT ACTIVITY</div><h2>In your orbit</h2></div><button class="text-button" data-go="applications">See activity →</button></div><div id="recent"></div></section>
+      <section class="panel weekly-panel"><div class="panel-head"><div><div class="eyebrow small-eyebrow">A GENTLE NUDGE</div><h2>Weekly intention</h2></div><span class="week-icon">✳</span></div><p>Progress looks different every week. Pick a small target that feels right.</p><div class="goal-row"><label for="goal">Applications this week</label><div class="goal-control"><button id="goal-minus" aria-label="Decrease weekly goal">−</button><span id="goal-value">3</span><button id="goal-plus" aria-label="Increase weekly goal">＋</button></div></div><div class="goal-track"><span id="goal-progress"></span></div><div class="goal-caption" id="goal-caption"></div></section></div>
+      <div class="footnote">Your search is yours. Match estimates are a reflection aid, never a hiring prediction.</div>
+    </section>
+    <section class="page" id="page-applications"><div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>THE OPPORTUNITIES</div><h1>Applications <em>in motion.</em></h1><p class="subtitle">Every lead, follow-up, and next step in one place.</p></div><button class="btn btn-primary" id="add-job-list">＋ Add an application</button></div><div class="toolbar"><div class="searchbox">⌕ <input id="job-search" placeholder="Search roles or companies" aria-label="Search applications"></div><select id="stage-filter" aria-label="Filter by stage"><option value="">All stages</option></select><div class="segmented"><button class="selected" data-view="table">☷ List</button><button data-view="board">▦ Board</button></div></div><div id="jobs-content"></div></section>
+    <section class="page" id="page-resumes"><div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>YOUR STORY, YOUR WAY</div><h1>CV <em>library.</em></h1><p class="subtitle">Keep a thoughtful record of the versions you've shaped.</p></div><button class="btn btn-primary" id="add-cv">＋ Add a CV version</button></div><div class="notice"><span>✳</span><div><strong>Your CV is never changed behind your back.</strong><p>Review extracted text before saving. This local MVP imports plain text files; for PDF or DOCX, paste in the text you want to work with.</p></div></div><div class="cv-grid" id="cv-list"></div></section>
+    <section class="page" id="page-match"><div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>THOUGHTFUL ALIGNMENT</div><h1>Make the match <em>make sense.</em></h1><p class="subtitle">A transparent comparison to help you decide what to highlight.</p></div></div><div class="notice"><span>◎</span><div><strong>A reflection tool, not a prediction.</strong><p>This estimate compares wording and evidence in your supplied CV and job description. It says nothing about your chances of an interview or offer.</p></div></div><div class="match-layout"><section class="panel form-panel"><h2>Choose your inputs</h2><p>We compare only the text you provide. No AI provider is connected.</p><label>CV version<select id="match-cv"></select></label><label>Job<select id="match-job"></select></label><div class="weight-head"><div><strong>What matters most?</strong><small>Adjust how the estimate is weighted.</small></div><button class="text-button" id="reset-weights">Reset</button></div><div id="weight-controls"></div><button class="btn btn-primary full-btn" id="run-match">Compare CV and job →</button></section><section class="panel report-panel" id="match-report"><div class="report-placeholder"><div class="placeholder-orbit">◎</div><h2>Your report will appear here</h2><p>Pick a CV and a job to see where your experience aligns, where it needs context, and what could be clearer.</p></div></section></div></section>
+    <section class="page" id="page-skills"><div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>A STARTING POINT, NOT A CHECKLIST</div><h1>Skills <em>field guide.</em></h1><p class="subtitle">Explore common language for technology roles. Keep only what reflects your real experience.</p></div></div><div class="guide-note">General reference content · As of December 2026 · Terms vary by employer and region.</div><div class="guide-layout"><div class="role-list" id="role-list"></div><div class="panel guide-panel" id="guide-detail"></div></div></section>
+  </main>
+</div>
+<div class="modal-backdrop" id="modal" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-top"><div><div class="eyebrow small-eyebrow" id="modal-eyebrow">YOUR WORKSPACE</div><h2 id="modal-title"></h2></div><button class="icon-btn close-modal" aria-label="Close">×</button></div><form id="modal-form"></form></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input id="import-file" type="file" accept=".txt,text/plain" hidden>
+<script src="app.js"></script>
+</body></html>
